@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>من نفاية إلى قيمة</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Tahoma", Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e8f7ff, #f5fff0);
+      color: #1f2d3d;
+      line-height: 1.8;
+    }
+
+    header {
+      background: linear-gradient(90deg, #1e88e5, #43a047);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    nav {
+      background: white;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav button {
+      border: none;
+      background: #e3f2fd;
+      color: #0d47a1;
+      padding: 12px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav button:hover,
+    nav button.active {
+      background: #43a047;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 30px auto;
+    }
+
+    .page {
+      display: none;
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      margin-bottom: 25px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    h2 {
+      color: #1e88e5;
+      margin-bottom: 15px;
+      font-size: 1.8rem;
+    }
+
+    h3 {
+      color: #2e7d32;
+      margin: 18px 0 10px;
+    }
+
+    ul {
+      padding-right: 20px;
+      margin: 10px 0;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: #f9fcff;
+      border-right: 6px solid #1e88e5;
+      padding: 18px;
+      border-radius: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .highlight {
+      background: #e8f5e9;
+      padding: 15px;
+      border-radius: 12px;
+      margin: 15px 0;
+      border-right: 5px solid #43a047;
+    }
+
+    .fact-box {
+      background: #fff8e1;
+      border-right: 5px solid #ffb300;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 18px;
+    }
+
+    .quiz-box {
+      margin-top: 20px;
+      background: #eef7ff;
+      padding: 20px;
+      border-radius: 16px;
+    }
+
+    .quiz-box button {
+      margin-top: 10px;
+      background: #1e88e5;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .quiz-result {
+      margin-top: 12px;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);} 
+      to {opacity: 1; transform: translateY(0);} 
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.7rem;
+      }
+
+      nav button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>من نفاية إلى قيمة</h1>
+    <p>
+      موقع إلكتروني تفاعلي يهدف إلى نشر الوعي حول إعادة تدوير البلاستيك وتحويله إلى منتجات مفيدة،
+      بطريقة ممتعة ومناسبة للفئة العمرية من 12 إلى 18 سنة.
+    </p>
+  </header>
+
+  <nav>
+    <button class="active" onclick="showPage('home', this)">الرئيسية</button>
+    <button onclick="showPage('research', this)">التخطيط والبحث</button>
+    <button onclick="showPage('structure', this)">هيكلة الموقع</button>
+    <button onclick="showPage('interactive', this)">التفاعل والتحدي</button>
+  </nav>
+
+  <div class="container">
+
+    <section id="home" class="page active">
+      <h2>الصفحة الرئيسية</h2>
+      <p>
+        أهلاً بك في موقع <strong>من نفاية إلى قيمة</strong>، حيث نتعلم كيف يمكن تحويل البلاستيك المستعمل من نفاية ضارة إلى منتجات نافعة تخدم المجتمع وتحافظ على البيئة.
+      </p>
+
+      <div class="highlight">
+        <strong>هدف الموقع:</strong>
+        تصميم موقع توعوي تفاعلي يشجع الطلاب واليافعين على فهم أهمية إعادة تدوير البلاستيك، والمشاركة في أفكار وممارسات بسيطة لتحويله إلى قيمة حقيقية.
+      </div>
+
+      <h3>لماذا هذا الموضوع مهم؟</h3>
+      <ul>
+        <li>البلاستيك يحتاج وقتًا طويلًا جدًا ليتحلل في الطبيعة.</li>
+        <li>تراكم البلاستيك يسبب تلوثًا للبر والبحر ويؤثر على الكائنات الحية.</li>
+        <li>إعادة التدوير تقلل النفايات وتوفر مواد يمكن استخدامها من جديد.</li>
+      </ul>
+
+      <div class="fact-box">
+        <strong>فكرة ملهمة:</strong>
+        يمكن تحويل بعض النفايات البلاستيكية إلى أدوات مدرسية، أصص نباتات، ألعاب تعليمية، أو منتجات فنية مفيدة.
+      </div>
+    </section>
+
+    <section id="research" class="page">
+      <h2>التخطيط والبحث</h2>
+
+      <h3>1) تحديد المشروع</h3>
+      <p>
+        يهدف الموقع إلى توعية الشباب بأهمية إعادة تدوير البلاستيك، وتقديم معلومات واضحة وأفكار عملية تساعدهم على المشاركة في حماية البيئة.
+      </p>
+
+      <h3>2) شخصيات المستخدمين</h3>
+      <div class="card-grid">
+        <div class="card">
+          <h3>سارة - 14 سنة</h3>
+          <p>طالبة تحب الأنشطة المدرسية والبيئة، وتزور الموقع لتتعرف على أفكار إعادة تدوير بسيطة يمكن تنفيذها في المنزل أو المدرسة.</p>
+        </div>
+        <div class="card">
+          <h3>عمر - 16 سنة</h3>
+          <p>طالب مهتم بالتقنية والمشاريع، ويبحث عن معلومات سريعة ومفيدة وصور وأمثلة لمشاريع يمكن عرضها في الصف.</p>
+        </div>
+        <div class="card">
+          <h3>ليان - 13 سنة</h3>
+          <p>تحب التصميم والأشغال اليدوية، ويحفزها الموقع عندما تجد أفكارًا ممتعة لتحويل العبوات البلاستيكية إلى أشياء جميلة.</p>
+        </div>
+      </div>
+
+      <h3>3) ما الذي يحفزهم لزيارة الموقع؟</h3>
+      <ul>
+        <li>اكتشاف أفكار جديدة وممتعة لإعادة استخدام البلاستيك.</li>
+        <li>تنفيذ مشروع مدرسي مفيد وسهل.</li>
+        <li>الشعور بالمشاركة في حماية البيئة.</li>
+        <li>التفاعل مع أسئلة وتحديات داخل الموقع.</li>
+      </ul>
+
+      <h3>4) البحث التقني</h3>
+      <p>
+        عند البحث في مواقع مشابهة، من الأفضل أن تكون المواقع الموجهة للمراهقين:
+      </p>
+      <ul>
+        <li>ملونة وسهلة الاستخدام.</li>
+        <li>تحتوي على صور وأيقونات جذابة.</li>
+        <li>تعرض المعلومات في نقاط قصيرة وواضحة.</li>
+        <li>تضم أنشطة أو أسئلة تفاعلية لزيادة الاهتمام.</li>
+      </ul>
+
+      <div class="fact-box">
+        <strong>معلومة دقيقة:</strong>
+        إعادة تدوير البلاستيك تساعد على تقليل كمية النفايات، وتخفف من استهلاك المواد الخام والطاقة المستخدمة في تصنيع منتجات جديدة من البداية.
+      </div>
+    </section>
+
+    <section id="structure" class="page">
+      <h2>هيكلة الموقع</h2>
+      <p>تم تصميم الموقع على شكل صفحات/أقسام يمكن الدخول إليها من خلال القائمة العلوية في المتصفح.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>1) الصفحة الرئيسية</h3>
+          <p><strong>المحتوى:</strong> تعريف بالموقع، الهدف العام، وأهمية إعادة تدوير البلاستيك.</p>
+          <p><strong>الميزات:</strong> تصميم جذاب، عنوان واضح، وقائمة تنقل سهلة.</p>
+        </div>
+
+        <div class="card">
+          <h3>2) صفحة التخطيط والبحث</h3>
+          <p><strong>المحتوى:</strong> الهدف، شخصيات المستخدمين، دوافع الزيارة، ومعلومات عن إعادة تدوير البلاستيك.</p>
+          <p><strong>الميزات:</strong> بطاقات منظمة لعرض الشخصيات والأفكار.</p>
+        </div>
+
+        <div class="card">
+          <h3>3) صفحة هيكلة الموقع</h3>
+          <p><strong>المحتوى:</strong> عرض صفحات الموقع ومحتوى كل صفحة والميزات التي تقدمها.</p>
+          <p><strong>الميزات:</strong> تنظيم المعلومات في بطاقات واضحة وسهلة القراءة.</p>
+        </div>
+
+        <div class="card">
+          <h3>4) صفحة التفاعل والتحدي</h3>
+          <p><strong>المحتوى:</strong> سؤال تفاعلي بسيط حول إعادة التدوير.</p>
+          <p><strong>الميزات:</strong> تفاعل مع المستخدم وإظهار نتيجة مباشرة.</p>
+        </div>
+      </div>
+
+      <div class="highlight">
+        <strong>ملاحظة:</strong>
+        هذا الموقع يعمل داخل متصفح الويب، ويمكن فتحه مباشرة بعد حفظ الملف بامتداد <code>.html</code>.
+      </div>
+    </section>
+
+    <section id="interactive" class="page">
+      <h2>التفاعل والتحدي</h2>
+      <p>جرّب هذا السؤال السريع لتختبر معلوماتك عن إعادة تدوير البلاستيك:</p>
+
+      <div class="quiz-box">
+        <p><strong>السؤال:</strong> ما الفائدة الأساسية من إعادة تدوير البلاستيك؟</p>
+        <label><input type="radio" name="quiz" value="wrong"> زيادة كمية النفايات</label><br>
+        <label><input type="radio" name="quiz" value="correct"> تقليل التلوث والاستفادة من المواد من جديد</label><br>
+        <label><input type="radio" name="quiz" value="wrong"> رمي البلاستيك في البحر</label><br>
+        <button onclick="checkAnswer()">تحقق من الإجابة</button>
+        <div class="quiz-result" id="quizResult"></div>
+      </div>
+
+      <h3>أفكار يمكن إضافتها مستقبلًا</h3>
+      <ul>
+        <li>معرض صور قبل/بعد لمنتجات أعيد تدويرها.</li>
+        <li>لعبة نقاط أو تحديات بيئية للطلاب.</li>
+        <li>نموذج تواصل لإرسال أفكار إعادة التدوير.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    تم تطوير هذا الموقع كمشروع تعليمي في الوحدة 9: إنتاج الويب
+  </footer>
+
+  <script>
+    function showPage(pageId, btn) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => page.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+
+      const buttons = document.querySelectorAll('nav button');
+      buttons.forEach(button => button.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function checkAnswer() {
+      const selected = document.querySelector('input[name="quiz"]:checked');
+      const result = document.getElementById('quizResult');
+
+      if (!selected) {
+        result.textContent = 'من فضلك اختر إجابة أولاً.';
+        result.style.color = '#d32f2f';
+        return;
+      }
+
+      if (selected.value === 'correct') {
+        result.textContent = 'إجابة صحيحة! أحسنت، إعادة التدوير تساعد في تقليل التلوث والاستفادة من المواد.';
+        result.style.color = '#2e7d32';
+      } else {
+        result.textContent = 'إجابة غير صحيحة. حاول مرة أخرى.';
+        result.style.color = '#d32f2f';
+      }
+    }
+  </script>
+</body>
+</html>
